@@ -13,7 +13,6 @@ import type {
   ActStatus,
   Attribution,
   Count,
-  NoteRef,
   StepKind,
   Unit,
 } from "../src/data/illegal/index.ts";
@@ -33,7 +32,7 @@ import {
   TACTICS,
 } from "../src/data/illegal/index.ts";
 import { SOURCES } from "../src/data/sources/index.ts";
-import { FACTS } from "../src/index.ts";
+import { FACTS, type NoteRef } from "../src/index.ts";
 
 const errors: string[] = [];
 
@@ -311,7 +310,10 @@ for (const h of NORMATIVE) {
   if (!tacticIds.has(h.tactic)) fail(id, `unknown tactic "${h.tactic}"`);
   if ((h.steps?.length ?? 0) > 0)
     fail(id, "a counterfactual has no procedural steps");
-  if (h.final === true) fail(id, "a counterfactual is never final");
+  /* widened on purpose: a counterfactual carries no `final` field in the union,
+     and the check is for a record that reached main through a cast */
+  if ((h as { readonly final?: boolean }).final === true)
+    fail(id, "a counterfactual is never final");
   if (h.refs?.sitting !== undefined)
     fail(id, "a counterfactual has no hearing: drop refs.sitting");
 
@@ -369,7 +371,12 @@ for (const s of SITTINGS) {
       "establishments",
       s.noteRef !== undefined,
     );
-    const usual = s.roomsUsual.s === "x" ? undefined : s.roomsUsual.v;
+    const usual =
+      s.roomsUsual.s === "x"
+        ? undefined
+        : s.roomsUsual.s === "r"
+          ? s.roomsUsual.hi
+          : s.roomsUsual.v;
     const actual =
       s.rooms.s === "x"
         ? undefined

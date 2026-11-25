@@ -134,7 +134,9 @@ export const IFRAP_SCENARIOS = {
   materialSubtotal: { low: 259, central: 493, high: 911 },
   lostTurnover: { low: 50, central: 120, high: 190 },
   total: { low: 309, central: 613, high: 1_101 },
-  /** State + collectivités direct budgetary response, by scenario. */
+  /** State direct budgetary response, by scenario. The €10M Lyon métropole
+      commitment is carried as a local row (s-lyon-metropole), with no scenario;
+      it is not netted out of this figure. */
   publicResponse: { low: 11.5, central: 26, high: 77 },
   /** iFRAP's own coverage assumptions. Applied to the HIGH scenario only:
       iFRAP publishes no per-line coverage for low and central, so none is
@@ -504,7 +506,7 @@ export const COST_UNPRICED: readonly UnpricedCost[] = [
     date: "2026-11-09",
     cause: "taxExpenditure",
     noteRef: "tax-expenditure",
-    sources: ["gouv-conference-sociale-2026"],
+    sources: ["gouv-smic-2026"],
   },
   {
     id: "u-fuel-bonus",
@@ -513,7 +515,7 @@ export const COST_UNPRICED: readonly UnpricedCost[] = [
     date: "2026-11-09",
     cause: "taxExpenditure",
     noteRef: "tax-expenditure",
-    sources: ["gouv-conference-sociale-2026"],
+    sources: ["gouv-smic-2026"],
   },
   {
     id: "u-transport-75",
@@ -522,7 +524,7 @@ export const COST_UNPRICED: readonly UnpricedCost[] = [
     date: "2026-11-09",
     cause: "taxExpenditure",
     noteRef: "tax-expenditure",
-    sources: ["gouv-conference-sociale-2026"],
+    sources: ["gouv-smic-2026"],
   },
   {
     id: "u-value-sharing",
@@ -531,7 +533,7 @@ export const COST_UNPRICED: readonly UnpricedCost[] = [
     date: "2026-11-09",
     cause: "taxExpenditure",
     noteRef: "tax-expenditure",
-    sources: ["gouv-conference-sociale-2026"],
+    sources: ["gouv-smic-2026"],
   },
   {
     id: "u-uninsured-residual",

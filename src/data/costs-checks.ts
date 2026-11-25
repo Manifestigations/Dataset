@@ -18,53 +18,16 @@ import {
   type PayerCost,
   type Scenario,
 } from "./costs.ts";
-import { SOURCES } from "./sources/index.ts"; // ← confirm this export name
+import { SOURCES } from "./sources/index.ts";
 
 const SCEN: readonly Scenario[] = ["low", "central", "high"];
-
-/** The gross band each asset class should carry, per iFRAP. */
-const GROSS: readonly {
-  class: string;
-  low: number;
-  high: number;
-}[] = [
-  {
-    class: "shops",
-    low: 181,
-    high: 666,
-  },
-  {
-    class: "public",
-    low: 63,
-    high: 200,
-  },
-  {
-    class: "vehicles",
-    low: 15,
-    high: 45,
-  },
-  {
-    class: "turnover",
-    low: 50,
-    high: 190,
-  },
-];
 
 export function costFailures(): string[] {
   const f: string[] = [];
   const byId = (id: string): PayerCost | undefined =>
     PAYER_COSTS.find((r) => r.id === id);
 
-  /* 1. iFRAP's own arithmetic, three scenarios. */
-  for (const s of SCEN) {
-    const material = GROSS.reduce(
-      (a, g) =>
-        a + (s === "low" ? g.low : s === "central" ? g.low + 0 : g.high),
-      0,
-    );
-    // material is recomputed from the published columns below, not from this.
-    void material;
-  }
+  /* 1. iFRAP's own arithmetic, three scenarios, from the published columns. */
   const col = (side: "low" | "central" | "high"): number[] => {
     // Published columns: low/central/high per class are not all in GROSS, so
     // the per-scenario subtotals are checked against IFRAP_SCENARIOS directly.
@@ -114,8 +77,20 @@ export function costFailures(): string[] {
       `insurers: professionals are ${(proShare * 100).toFixed(1)}% of the total, published as "over 95%"`,
     );
 
-  /* 3. The insurer rows in PAYER_COSTS reproduce the communiqué line by line,
-        and no local-authority insurance row exists to invent one. */
+  /* 3. The insurer rows in PAYER_COSTS reproduce the communiqué line by line, and no local-authority insurance row
+        exists to invent one. Reference episodes are exempt: the 2023
+        comparator does have a damage-public line (r-2023-insured-local). */
+  if (
+    PAYER_COSTS.some(
+      (r) =>
+        r.payer === "insurer" &&
+        r.kind === "damage-public" &&
+        r.reference !== true,
+    )
+  )
+    f.push(
+      "a local-authority insurance row exists — the 19 Nov communiqué has no such line",
+    );
   const insRows = PAYER_COSTS.filter(
     (r) => r.payer === "insurer" && r.sources.includes("franceassureurs-2026"),
   );
@@ -131,13 +106,6 @@ export function costFailures(): string[] {
   if (claimRows !== INSURED_2026.claimsTotal)
     f.push(
       `insurer rows carry ${claimRows} claims, expected ${INSURED_2026.claimsTotal}`,
-    );
-
-  if (
-    PAYER_COSTS.some((r) => r.payer === "insurer" && r.kind === "damage-public")
-  )
-    f.push(
-      "a local-authority insurance row exists — the 19 Nov communiqué has no such line",
     );
 
   /* 4. Gross rows carry the published band, never a flattened point. */
@@ -158,26 +126,19 @@ export function costFailures(): string[] {
       f.push(`${id}: ${got.join("-")} != published ${band.join("-")}`);
   }
 
-  /* 5. State response sums to iFRAP's publicResponse, high scenario. */
+  /* 5. State response sums to iFRAP's publicResponse, high scenario. Both sides
+        are state-only: s-lyon-metropole is payer=local and carries no scenario,
+        so it is not part of this total. */
   const support = PAYER_COSTS.filter(
     (r) => r.kind === "support" && r.payer === "state" && r.scenario === "high",
   );
-  const [supLo] = sumRows(support);
-  if (support.length && support[0]!.instrument !== "spending")
+  if (support.some((r) => r.instrument !== "spending"))
     f.push("state support rows must be instrument=spending");
-  if (support.length && support[0]!.payer !== "state") f.push("unreachable");
-  if (
-    support.every((r) => r.payer === "state") &&
-    support[0] &&
-    support[0].payer === "state"
-  ) {
-    const a = sumRows(support.filter((r) => r.payer === "state"))[0];
-    if (support.length && a !== IFRAP_SCENARIOS.publicResponse.high - 10)
-      f.push(
-        `state support sums to ${a}, expected ${IFRAP_SCENARIOS.publicResponse.high - 10} (iFRAP high less Lyon 10)`,
-      );
-  }
-  void supLo;
+  if (!support.length) f.push("no state support rows at scenario=high");
+  else if (sumRows(support)[0] !== IFRAP_SCENARIOS.publicResponse.high)
+    f.push(
+      `state support sums to ${sumRows(support)[0]}, expected ${IFRAP_SCENARIOS.publicResponse.high} (iFRAP public response, high)`,
+    );
 
   /* 6. A per-person maximum never enters an aggregate. */
   for (const p of [

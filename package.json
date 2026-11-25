@@ -1,11 +1,11 @@
 {
   "name": "@manifestigations/dataset",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "The 2026 Autumn protests in France: sourced daily figures, historical movements, the source catalogue and the JSON bundle.",
   "license": "SEE LICENSE IN LICENSE",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Manifestigations/Dataset.git"
+    "url": "git+https://framagit.org/manifestigations/Dataset.git"
   },
   "type": "module",
   "sideEffects": false,
@@ -17,6 +17,7 @@
     "build": "node scripts/build.ts && tsc -p tsconfig.build.json",
     "validate": "node scripts/validate.ts",
     "watch": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "check:comments": "node scripts/check-comments.ts",
     "check:casualties": "node scripts/check-casualties.ts",
     "check:illegal": "node scripts/check-illegal.ts",
     "check:costs": "node scripts/check-costs.ts",
@@ -24,7 +25,7 @@
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run typecheck && npm run validate && npm run check:costs && npm run check:illegal",
+    "check": "npm run typecheck && npm run validate && npm run check:costs && npm run check:illegal && npm run check:casualties",
     "check:stale": "npm run build && git diff --exit-code -- json schema csv || (echo 'Stale bundle: run npm run build and commit json/, schema/, csv/' && exit 1)",
     "prepare": "npm run build",
     "prepublishOnly": "npm run typecheck && npm run validate && npm run build"

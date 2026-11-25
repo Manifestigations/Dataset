@@ -5,4 +5,4 @@ export * from "./copy/index.ts";
 export * from "./data/index.ts";
 export * from "./model/index.ts";
 
-export const DATA_VERSION = "0.1.0";
+export const DATA_VERSION = "0.2.0";

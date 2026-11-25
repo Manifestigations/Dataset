@@ -1,11 +1,7 @@
 import { both, src } from "./record.ts";
 import type { Source } from "./types.ts";
 
-/* 41 entries, split out of sources.ts. Order and the
- * comments annotating each entry are preserved verbatim; the render layer sorts
- * by publication date and never depends on this order.
- *
- * ── Added 19 Nov 2026: the "who pays" block ────────────────────────────────
+/* ── Added 19 Nov 2026: the "who pays" block ────────────────────────────────
  * Concessions, the insurance split, and the penalties protestors are exposed
  * to. Five entries carry url: "TODO" — legifrance-431-1, legifrance-431-22,
  * legifrance-r644-4, legifrance-1242, franceassureurs-2023. A Légifrance
@@ -374,8 +370,8 @@ export const COST_SOURCES: readonly Source[] = [
     "info.gouv.fr — Conférence sociale : hausse du SMIC de 1,6 %",
     "https://www.info.gouv.fr/actualite/conference-sociale-hausse-du-smic-de-1-6",
     both(
-      "the government's own figure: +1.6% taking the net monthly minimum wage to €1,501.60 from December; +5.3% across 2026, or €75 net over the year. The press rounds this to €1,502.",
-      "le chiffre du gouvernement : +1,6 % portant le SMIC net mensuel à 1 501,60 € dès décembre ; +5,3 % sur 2026, soit 75 € net sur l'année. La presse arrondit à 1 502 €.",
+      "the government's own account of the 9 Nov conference: +1.6% taking the net monthly minimum wage to €1,501.60 from December; +5.3% across 2026, or €75 net over the year. The press rounds this to €1,502. It also sets out the four measures carried here as unpriced concessions — the overtime exemption ceiling raised from €7,500 to €10,000, the fuel-bonus ceiling raised from €300 to €1,000 and continued into 2027, the tax exemption on employers' 75% cover of public-transport season tickets, continued into 2027, and the value-sharing bonus opened to firms above 50 employees, 1.5M more people and ~4M covered. No aggregate cost is given for any of them.",
+      "le compte rendu du gouvernement sur la conférence du 9 nov. : +1,6 % portant le SMIC net mensuel à 1 501,60 € dès décembre ; +5,3 % sur 2026, soit 75 € net sur l'année. La presse arrondit à 1 502 €. Il détaille aussi les quatre mesures portées ici comme concessions non chiffrées — plafond d'exonération des heures supplémentaires relevé de 7 500 à 10 000 €, plafond de la prime carburant relevé de 300 à 1 000 € et reconduit en 2027, exonération fiscale de la prise en charge à 75 % des abonnements de transport en commun, prolongée en 2027, et prime de partage de la valeur ouverte aux entreprises de plus de 50 salariés, 1,5 million de salariés de plus et près de 4 millions concernés. Aucun coût global n'est donné pour aucune d'elles.",
     ),
     "2026-11-12",
   ),
